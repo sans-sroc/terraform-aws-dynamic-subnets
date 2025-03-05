@@ -198,6 +198,16 @@ variable "availability_zone_attribute_style" {
   nullable    = false
 }
 
+variable "availability_zone_total" {
+  type        = number
+  description = <<-EOT
+    The total number of Availability Zones in the region. This is used to determine the number of subnets to create.
+    If determining availability zones dynamically, this allows setting a count ahead of time so planning doesn't run into
+    count issues.
+    EOT
+  default     = null
+}
+
 variable "nat_gateway_enabled" {
   type        = bool
   description = <<-EOT
